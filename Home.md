@@ -82,6 +82,8 @@ There are two types of `Inline` nodes: inline elements and text.  An `InlineElem
 
 Here's a diagram of what the editor state looks like of a sample document with block, textblock, and text nodes with marks.  It also shows what the rendered document looks like:
 
+[[/images/editorVsDom.png|Editor state vs dom state]]
+
 ### Specification
 
 ## State
