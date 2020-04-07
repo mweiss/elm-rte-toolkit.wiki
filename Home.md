@@ -63,7 +63,7 @@ myUpdate : Msg -> Model -> ( Model, Cmd Msg )
 myUpdate msg model =
     case msg of
         InternalMsg internalEditorMsg ->
-            ( { editor = update cfg internalEditorMsg model.editor }, Cmd.none )
+            ( { model | editor = update myConfig internalEditorMsg model.editor }, Cmd.none )
 ```
 
 For a real example, see the demo [editor](https://github.com/mweiss/elm-rte-toolkit/blob/master/demo/src/Editor.elm).
