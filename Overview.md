@@ -78,7 +78,7 @@ An editor consists of two different groups of nodes, `Block` and `Inline`.  They
 
 `Block` nodes can be split into three different types: `block` nodes which are `Block` nodes with `Block` children like blockquotes, lists, and tables, `text block` nodes which are `Block` nodes with `Inline` children like paragraphs and headers, and block leaves which are blocks with no children like horizontal rules or charts/figures.
 
-There are two types of `Inline` nodes: inline elements and text.  An `InlineElement` is a thing like an inline images and line breaks.  `Text` is a piece of text.  All inline nodes can have marks attached, which is metadata that adds markup to a node.
+There are two types of `Inline` nodes: inline elements and text.  An `InlineElement` is a thing like an inline image or line break.  `Text` is a piece of editable text.  All inline nodes can have marks attached, which is metadata that adds markup to a node.
 
 Here's a diagram of what the editor state looks like of a sample document with block, textblock, and text nodes with marks.  It also shows what the rendered document looks like:
 
