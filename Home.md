@@ -192,7 +192,7 @@ A `Spec` contains all the mark and node definitions that are allowed to be in yo
 
 ## State
 
-An editor's model is defined fully by `RichText.Editor.Editor` type, but the object that defines its current state is `RichText.Model.State`.  A state consists of a root `Block` and a `Maybe Selection`.  An editor's state is initialized by RichText.Editor.init, and modified by commands applied via functions like `RichText.Editor.apply`, or by commands triggered by key down or input events defined in a `CommandMap`.
+An editor's model is defined fully by `RichText.Editor.Editor` type, but the object that defines its current state is `RichText.Model.State.State`.  A state consists of a root `Block` and a `Maybe Selection`.  An editor's state is initialized by RichText.Editor.init, and modified by commands applied via functions like `RichText.Editor.apply`, or by commands triggered by key down or input events defined in a `CommandMap`.
 
 ## Commands and transforms
 
