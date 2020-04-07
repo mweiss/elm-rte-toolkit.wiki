@@ -86,6 +86,81 @@ Here's a diagram of what the editor state looks like of a sample document with b
 
 ### Specification
 
+Elements and Marks in your document are defined by `ElementDefintion` and `MarkDefinition` instances that live in a `Spec`.  These types can be found in `RichText.Config.ElementDefintion` and `RichText.Config.MarkDefinition`.
+
+An  `ElementDefintion` defines how a block or inline element is encoded to html when rendering or decoded from html (for example, in the case of copy/paste).  It also defines what type of children it can have, and in the case of text blocks, what kinds of marks are allowed for its inline content.
+
+Here is an example element definition for a heading:
+
+```elm
+{-| A heading element. It can have inline children. It supports one integer attribute `level`,
+which defaults to 1 if not set.
+-}
+heading : ElementDefinition
+heading =
+    elementDefinition
+        { name = "heading"
+        , group = "block"
+        , contentType = textBlock { allowedGroups = [ "inline" ], allowedMarks = [] }
+        , toHtmlNode = headingToHtml
+        , fromHtmlNode = htmlToHeading
+        , selectable = False
+        }
+
+
+headingToHtml : ElementToHtml
+headingToHtml parameters children =
+    let
+        level =
+            Maybe.withDefault 1 <| findIntegerAttribute "level" (attributes parameters)
+    in
+    ElementNode ("h" ++ String.fromInt level) [] children
+
+
+htmlToHeading : HtmlToElement
+htmlToHeading def node =
+    case node of
+        ElementNode name _ children ->
+            let
+                maybeLevel =
+                    case name of
+                        "h1" ->
+                            Just 1
+
+                        "h2" ->
+                            Just 2
+
+                        "h3" ->
+                            Just 3
+
+                        "h4" ->
+                            Just 4
+
+                        "h5" ->
+                            Just 5
+
+                        "h6" ->
+                            Just 6
+
+                        _ ->
+                            Nothing
+            in
+            case maybeLevel of
+                Nothing ->
+                    Nothing
+
+                Just level ->
+                    Just <|
+                        ( element def
+                            [ IntegerAttribute "level" level ]
+                        , children
+                        )
+
+        _ ->
+            Nothing
+
+```
+
 ## State
 
 ## Commands and transforms
