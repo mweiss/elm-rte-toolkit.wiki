@@ -80,7 +80,7 @@ An editor consists of two different groups of nodes, `Block` and `Inline`.  They
 
 There are two types of `Inline` nodes: inline elements and text.  An `InlineElement` is a thing like an inline images and line breaks.  `Text` is a piece of text.  All inline nodes can have marks attached, which is metadata that adds markup to a node.
 
-
+Here's a diagram of what the editor state looks like of a sample document with block, textblock, and text nodes with marks.  It also shows what the rendered document looks like:
 
 ### Specification
 
