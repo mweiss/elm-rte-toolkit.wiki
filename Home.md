@@ -86,7 +86,7 @@ Here's a diagram of what the editor state looks like of a sample document with b
 
 ### Specification
 
-Elements and Marks in your document are defined by `ElementDefintion` and `MarkDefinition` instances that live in a `Spec`.  These types can be found in `RichText.Config.ElementDefintion` and `RichText.Config.MarkDefinition`.
+Elements and Marks in your document are defined by `ElementDefintion` and `MarkDefinition` instances that live in a `Spec`.  These types can be found in `RichText.Config.ElementDefintion`, `RichText.Config.MarkDefinition`, and `RichText.Config.Spec`.
 
 An  `ElementDefintion` defines how a block or inline element is encoded to html when rendering or decoded from html (for example, in the case of copy/paste).  It also defines what type of children it can have, and in the case of text blocks, what kinds of marks are allowed for its inline content.
 
@@ -160,6 +160,35 @@ htmlToHeading def node =
             Nothing
 
 ```
+
+A `MarkDefinition` defines how a mark is encoded to html when rendered and decoded from html for things like copy/paste.  Here is an example definition for a bold:
+
+```
+import RichText.Config.MarkDefinition
+    exposing
+        ( HtmlToMark
+        , MarkDefinition
+        , MarkToHtml
+        , defaultHtmlToMark
+        , markDefinition
+        )
+
+bold : MarkDefinition
+bold =
+    markDefinition { name = "bold", toHtmlNode = boldToHtmlNode, fromHtmlNode = htmlNodeToBold }
+
+
+boldToHtmlNode : MarkToHtml
+boldToHtmlNode _ children =
+    ElementNode "b" [] children
+
+
+htmlNodeToBold : HtmlToMark
+htmlNodeToBold =
+    defaultHtmlToMark "b"
+```
+
+A `Spec` contains all the mark and node definitions that are allowed to be in your document.  It is used to encode and decode a document to html, as well as validate editor state.  You can see an example of a markdown spec with several element and mark definitions in the `RichText.Definitions` module.
 
 ## State
 
