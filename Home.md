@@ -163,7 +163,7 @@ htmlToHeading def node =
 
 A `MarkDefinition` defines how a mark is encoded to html when rendered and decoded from html for things like copy/paste.  Here is an example definition for a bold:
 
-```
+```elm
 import RichText.Config.MarkDefinition
     exposing
         ( HtmlToMark
@@ -192,6 +192,45 @@ A `Spec` contains all the mark and node definitions that are allowed to be in yo
 
 ## State
 
+An editor's model is defined fully by `RichText.Editor.Editor` type, but the object that defines its current state is `RichText.Model.State`.  A state consists of a root `Block` and a `Maybe Selection`.  An editor's state is initialized By RichText.Editor.init, and modified by commands applied via functions like `RichText.Editor.apply`, or by commands triggered by key down or input events defined in a `CommandMap`.
+
 ## Commands and transforms
 
+As mentioned previous, the core way an editor's state changes is from a `Command`.  With the exception of internal actions (specifically `Undo` and `Redo`), commands are defined by transforms, which are simply functions with the following signature:
+
+```elm
+-- A transform takes a state and return either a state or an error why the transform couldn't be done
+type alias Transform = State -> Result String State
+```
+
+Here is an example transform that clears the selection from the state
+```elm
+removeSelection : Transform
+removeSelection state =
+    Ok (state |> withSelection Nothing)
+```
+
+Transforms are turned into commands with the `transform` function found in `RichText.Config.Command`.  Commands, or more speficially a `String`, `Command` tuple with a name attached called a `NamedCommand`, can be applied directly with the `apply` and `applyList` functions.  `apply` calls the command and if it receives a new state, validates that state against the editor's spec.  If the new state is valid, it is reduced (see the `RichText.State` module for details about the reduction rules), the history is updated, and the editor's state changes to the new state.  Otherwise, an error is returned.  `applyList` tries each command in the list until one is successful and valid, then reduces, updates the history, and changes the state.   Like `apply`, if no command is successful or valid, an error is returned.
+
+You can also have commands triggered by key down events and before input events.  These are defined by a `CommandMap`, which is also in `RichText.Config.Command`.  A `CommandMap` maps a set of keys on a key down event or a input event type triggered on before input to a list of named commands that get applied via `applyList`.  They also define default keyboard and input event functions where you can create your own more customized keydown or input event logic.
+
+Here is an example of an insert line break command being added to an empty command map.
+
+```elm
+emptyCommandMap
+    |> set
+        [ inputEvent "insertLineBreak", key [ shift, enter ], key [ shift, return ] ]
+        [ ( "insertLineBreak", transform insertLineBreak ) ]
+```
+
 ## Decorations
+
+In addition to elements and marks being defined by a spec, you can also add arbitrary Html.Attributes to an element or mark with `Decorations`, which can be found in `RichText.Config.Decorations`.  Decoration functions are useful for adding event listeners and attributes that would otherwise be superfluous in an element or mark definition.  A very useful decoration is the predefined `selectableDecoration` in `RichText.Config.Decorations`, which will add a class to an element that has the `selection` annotation, as well as adds an onclick event listener that will select that element if it is clicked.  Here is an example of a `Decorations` type being initialized with some selection decorations:
+
+```elm
+decorations : Decorations
+decorations =
+    emptyDecorations
+        |> addElementDecoration image (selectableDecoration InternalMsg)
+        |> addElementDecoration horizontalRule (selectableDecoration InternalMsg)
+```
