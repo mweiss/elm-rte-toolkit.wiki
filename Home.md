@@ -161,7 +161,7 @@ htmlToHeading def node =
 
 ```
 
-A `MarkDefinition` defines how a mark is encoded to html when rendered and decoded from html for things like copy/paste.  Here is an example definition for a bold:
+A `MarkDefinition` defines how a mark is encoded to html when rendered and decoded from html for things like copy/paste.  Here is an example definition for a bold mark:
 
 ```elm
 import RichText.Config.MarkDefinition
