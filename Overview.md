@@ -200,19 +200,20 @@ As mentioned previous, the core way an editor's state changes is from a `Command
 
 ```elm
 -- A transform takes a state and return either a state or an error why the transform couldn't be done
-type alias Transform = State -> Result String State
+type alias Transform =
+    State -> Result String State
 ```
 
-Here is an example transform that clears the selection from the state
+Here is an example transform that clears the selection from a state
 ```elm
 removeSelection : Transform
 removeSelection state =
     Ok (state |> withSelection Nothing)
 ```
 
-Transforms are turned into commands with the `transform` function found in `RichText.Config.Command`.  Commands, or more speficially a `String`, `Command` tuple with a name attached called a `NamedCommand`, can be applied directly with the `apply` and `applyList` functions.  `apply` calls the command and if it receives a new state, validates that state against the editor's spec.  If the new state is valid, it is reduced (see the `RichText.State` module for details about the reduction rules), the history is updated, and the editor's state changes to the new state.  Otherwise, an error is returned.  `applyList` tries each command in the list until one is successful and valid, then reduces, updates the history, and changes the state.   Like `apply`, if no command is successful or valid, an error is returned.
+Transforms are turned into commands with the `transform` function found in `RichText.Config.Command`.  Commands, or more speficially a `(String, Command)` tuple called a `NamedCommand`, can be applied directly with the `apply` and `applyList` functions.  `apply` calls the command and if it receives a new state, validates that state against the editor's spec.  If the new state is valid, it is reduced (see the `RichText.State` module for details about the reduction rules), the history is updated, and the editor's state changes to the new state.  Otherwise, an error is returned.  `applyList` tries each command in the list until one is successful and valid, then reduces, updates the history, and changes the state.   Like `apply`, if no command is successful or valid, an error is returned.
 
-You can also have commands triggered by key down events and before input events.  These are defined by a `CommandMap`, which is also in `RichText.Config.Command`.  A `CommandMap` maps a set of keys on a key down event or a input event type triggered on before input to a list of named commands that get applied via `applyList`.  They also define default keyboard and input event functions where you can create your own more customized keydown or input event logic.
+You can also have commands triggered by key down events and before input events.  These are defined by a `CommandMap`, which is also in `RichText.Config.Command`.  A `CommandMap` maps a set of keys on a key down event or a input event type triggered on before input to a list of named commands that get applied via `applyList`.  They also define default keyboard and input event functions where you can create your own more customized keydown or input event logic.  Note that if a command is successful, `preventDefault` is called for that event to prevent whatever the default behavior was going to be.  Actually, because of browser inconsistency, most of the default `contenteditable` behavior is reverted by the editor with the exception text node changes. So it's important that you define the behavior you want with your own commands.
 
 Here is an example of an insert line break command being added to an empty command map.
 
