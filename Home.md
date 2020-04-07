@@ -39,7 +39,7 @@ myConfig =
        , commandMap = defaultCommandMap
        , spec = markdown
        , toMsg = InternalMsg
-            }
+       }
 
 docNode : Block
 docNode =
