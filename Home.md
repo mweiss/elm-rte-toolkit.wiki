@@ -57,7 +57,7 @@ myModel : Model
 myModel = { editor = init <| State.state docNode Nothing }
 
 myView : Editor -> Html Msg
-myView model = Editor.view myConfig model.editor****
+myView model = Editor.view myConfig model.editor
 
 myUpdate : Msg -> Model -> ( Model, Cmd Msg )
 myUpdate msg model =
