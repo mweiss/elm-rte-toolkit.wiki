@@ -188,7 +188,7 @@ htmlNodeToBold =
     defaultHtmlToMark "b"
 ```
 
-A `Spec` contains all the mark and node definitions that are allowed to be in your document.  It is used to encode and decode a document to html, as well as validate editor state.  You can see an example of a markdown spec with several element and mark definitions in the `RichText.Definitions` module.
+A `Spec` contains all the mark and element definitions that are allowed to be in your document.  It is used to encode and decode a document to html, as well as validate editor state.  You can see an example of a markdown spec with several element and mark definitions in the `RichText.Definitions` module.
 
 ## State
 
