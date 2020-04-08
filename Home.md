@@ -88,7 +88,7 @@ Here's a diagram of what the editor state looks like of a sample document with b
 
 Elements and Marks in your document are defined by `ElementDefintion` and `MarkDefinition` instances that live in a `Spec`.  These types can be found in `RichText.Config.ElementDefintion`, `RichText.Config.MarkDefinition`, and `RichText.Config.Spec`.
 
-An  `ElementDefintion` defines how a block or inline element is encoded to html when rendering or decoded from html (for example, in the case of copy/paste).  It also defines what type of children it can have, and in the case of text blocks, what kinds of marks are allowed for its inline content.
+An  `ElementDefintion` defines how a block or inline element is encoded to html or decoded from html.  It also defines what type of children it can have, and in the case of text blocks, what kinds of marks are allowed for its inline content.
 
 Here is an example element definition for a heading:
 
