@@ -76,7 +76,7 @@ Rich Text Editor Toolkit has its own data structure and types to represent conte
 
 An editor consists of two different groups of nodes, `Block` and `Inline`.  They can be found in the `RichText.Model.Node` module.  `Block` nodes represent heirarchical content like tables, nested lists, and block quotes.  `Inline` nodes represent flat contents with metadata for styles attached in the form of marks.
 
-`Block` nodes can be split into three different types: `block` nodes which are `Block` nodes with `Block` children like blockquotes, lists, and tables, `text block` nodes which are `Block` nodes with `Inline` children like paragraphs and headers, and block leaves which are blocks with no children like horizontal rules or charts/figures.
+`Block` nodes can be split into three different types: "block nodes", which are `Block` nodes with `Block` children like blockquotes, lists, and tables, "text block nodes", which are `Block` nodes with `Inline` children like paragraphs and headers, and "block leaves" which are blocks with no children like horizontal rules or charts/figures.
 
 There are two types of `Inline` nodes: inline elements and text.  An `InlineElement` is a thing like an inline image or line break.  `Text` is a piece of editable text.  All inline nodes can have marks attached, which is metadata that adds markup to a node.
 
